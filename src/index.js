@@ -1,19 +1,31 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "./index.css";
 import App from "./App";
 
-import { ApolloClient, InMemoryCache, HttpLink} from "@apollo/client";
+//styles
+import "./styles/index.css";
+import "./styles/font.css";
+
+// GraphQL
+import { ApolloClient, InMemoryCache, HttpLink } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client/react";
 
+// MUI
+import { ThemeProvider } from "@mui/material";
+import theme  from "./mui/theme";
+
 const client = new ApolloClient({
-  link: new HttpLink({ uri: "https://us-west-2.cdn.hygraph.com/content/cmwwu8iww0b5l06w8xm0qzb66/master" }),
+  link: new HttpLink({
+    uri: process.env.REACT_APP_GRAPHCMS_URI,
+  }),
   cache: new InMemoryCache(),
 });
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <ApolloProvider client={client}>
-    <App />
+    <ThemeProvider theme={theme}>
+      <App />
+    </ThemeProvider>
   </ApolloProvider>,
 );

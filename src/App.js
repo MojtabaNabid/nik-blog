@@ -1,12 +1,16 @@
-import { useQuery } from '@apollo/client/react';
-import './App.css';
+import HomePage from "./components/home/HomePage";
+import Header from "./components/layout/Header";
+
 
 
 
 function App() {
-  return (
 
-    <h1>App</h1>
+  return (
+    <>
+      <Header />
+      <HomePage />
+    </>
   );
 }
 
