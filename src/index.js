@@ -12,7 +12,7 @@ import { ApolloProvider } from "@apollo/client/react";
 
 // MUI
 import { ThemeProvider } from "@mui/material";
-import theme  from "./mui/theme";
+import theme from "./mui/theme";
 
 const client = new ApolloClient({
   link: new HttpLink({

@@ -1,11 +1,29 @@
-import React from 'react'
+import React from "react";
+
+import { useLazyQuery, useQuery } from "@apollo/client/react";
+import { GET_BLOGS_INFO } from "../../graphql/queries";
+
+import { Grid } from "@mui/material";
+import CardEL from "../shared/CardEL";
 
 function Blogs() {
+  const { loading, data, error } = useQuery(GET_BLOGS_INFO);
+
+  
+  if (loading) return <h4>loading ...</h4>;
+  
+  if (error) return <h4>Error...</h4>;
+  
+  // console.log(data);
   return (
-    <div>
-      <div>Blogs</div>
-    </div>
-  )
+    <Grid container spacing={2}>
+      {data.posts.map((post) => (
+        <Grid size={{ xs: 12, sm: 6, md: 4 }} key={post.id}>
+          <CardEL {...post} />
+        </Grid>
+      ))}
+    </Grid>
+  );
 }
 
-export default Blogs
+export default Blogs;
