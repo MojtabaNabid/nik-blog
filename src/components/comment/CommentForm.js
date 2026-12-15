@@ -15,7 +15,7 @@ function CommentForm({ slug }) {
 
   const [sendComment, { loading, data, error }] = useMutation(SENT_COMMENT);
 
-  console.log(data);
+  // console.log(data);
 
   const sendHandler = () => {
     if (name && email && text) {

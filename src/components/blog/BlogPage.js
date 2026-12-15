@@ -7,6 +7,7 @@ import { GET_POST_INFO } from "../../graphql/queries";
 import { Avatar, Box, Container, Grid, Typography } from "@mui/material";
 import sanitizeHtml from "sanitize-html"
 import CommentForm from "../comment/CommentForm";
+import Comments from "../comment/Comments";
 
 function BlogPage() {
   const { slug } = useParams();
@@ -81,6 +82,9 @@ function BlogPage() {
         </Grid>
           <Grid size={12}>
             <CommentForm slug={slug} />
+          </Grid>
+          <Grid size={12}>
+            <Comments slug={slug} />
           </Grid>
       </Grid>
     </Container>
