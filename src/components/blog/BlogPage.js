@@ -14,13 +14,13 @@ function BlogPage() {
   const navigate = useNavigate();
   //   console.log(slug);
 
-  const { loading, data, errors } = useQuery(GET_POST_INFO, {
+  const { loading, data, error } = useQuery(GET_POST_INFO, {
     variables: { slug: slug },
   });
 
   if (loading) return <Loader />;
 
-  if (errors) return <h3>Error...</h3>;
+  if (error) return <h3>Error...</h3>;
 
 //   console.log(data);
 

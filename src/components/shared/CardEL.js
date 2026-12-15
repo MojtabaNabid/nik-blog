@@ -42,7 +42,7 @@ function CardEl({ title, slug, coverPhoto, author }) {
       <CardContent sx={{ flexGrow: 1 }}>
         <Typography
           component="h3"
-          variant="h7"
+          variant="h6"
           color="text.primary"
           sx={{ fontWeight: 700 }}
         >

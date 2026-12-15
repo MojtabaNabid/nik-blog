@@ -16,6 +16,7 @@ function CommentForm({ slug }) {
   const [sendComment, { loading, data, error }] = useMutation(SENT_COMMENT);
 
   // console.log(data);
+  
 
   const sendHandler = () => {
     if (name && email && text) {
@@ -23,6 +24,9 @@ function CommentForm({ slug }) {
         variables: { name, email, text, slug },
         
       });
+      setName("")
+      setEmail("")
+      setText("")
     } else {
       toast.warn("Please complete all required fields to continue.", {
         style: { width: "max-content" },
@@ -37,6 +41,9 @@ function CommentForm({ slug }) {
         position: "top-center",
       });
   }
+
+    if (error) return <h3>Error...</h3>;
+
 
   return (
     <Grid
@@ -60,7 +67,6 @@ function CommentForm({ slug }) {
       </Grid>
       <Grid size={12} sx={{ margin: 2 }}>
         <TextField
-          id="outlined-basic"
           label="Name"
           variant="outlined"
           sx={{ width: "100%" }}
@@ -71,7 +77,6 @@ function CommentForm({ slug }) {
       </Grid>
       <Grid size={12} sx={{ margin: 2 }}>
         <TextField
-          id="outlined-basic"
           label="Email"
           variant="outlined"
           sx={{ width: "100%" }}
@@ -82,7 +87,6 @@ function CommentForm({ slug }) {
       </Grid>
       <Grid size={12} sx={{ margin: 2 }}>
         <TextField
-          id="outlined-basic"
           label="Comment"
           variant="outlined"
           sx={{ width: "100%" }}

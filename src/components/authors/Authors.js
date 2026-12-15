@@ -12,7 +12,7 @@ function Authors() {
 
   if (error) return <h3>Error...</h3>;
 
-  console.log(data);
+  // console.log(data);
   const { authors } = data;
   return (
     <Grid

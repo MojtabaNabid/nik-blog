@@ -23,7 +23,7 @@ function HomePage() {
             variant="h5"
             sx={{ fontWeight: 700, mb: 3 }}
           >
-            Articls
+            Articles
           </Typography>
           <Blogs />
         </Grid>

@@ -6,9 +6,11 @@ function Comments({ slug }) {
   const { loading, data, error } = useQuery(GET_POST_COMMENTS, {
     variables: { slug },
   });
-//   console.log(data);
+  //   console.log(data);
 
   if (loading) return null;
+
+  if (error) return <h3>Error...</h3>;
 
   return (
     <Grid
