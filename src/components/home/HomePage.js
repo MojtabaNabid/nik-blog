@@ -17,7 +17,7 @@ function HomePage() {
           </Typography>
           <Authors />
         </Grid>
-        <Grid size={{ xs: 12, md: 8 }} sx={{ mt: 4 }}>
+        <Grid size={{ xs: 12, md: 9 }} sx={{ mt: 4 }}>
           <Typography
             component="h3"
             variant="h5"

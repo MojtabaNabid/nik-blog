@@ -5,12 +5,13 @@ import { GET_BLOGS_INFO } from "../../graphql/queries";
 
 import { Grid } from "@mui/material";
 import CardEL from "../shared/CardEL";
+import Loader from "../shared/Loader";
 
 function Blogs() {
   const { loading, data, error } = useQuery(GET_BLOGS_INFO);
 
   
-  if (loading) return <h4>loading ...</h4>;
+  if (loading) return <Loader />
   
   if (error) return <h4>Error...</h4>;
   

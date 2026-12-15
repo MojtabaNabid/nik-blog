@@ -15,7 +15,7 @@ function Footer() {
           mt: 10,
         }}
       >
-        Blog project with GraphQL | Developed by Nik Nabid - December 2026
+        Blog project with React and GraphQL | Developed by Nik Nabid - December 2026
       </Typography>
     </footer>
   );

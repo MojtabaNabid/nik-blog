@@ -2,11 +2,13 @@ import { useQuery } from "@apollo/client/react";
 import React from "react";
 import { GET_AUTHORS_INFO } from "../../graphql/queries";
 import { Avatar, Divider, Grid, Typography } from "@mui/material";
+import { Link } from "react-router-dom";
+import Loader from "../shared/Loader";
 
 function Authors() {
   const { loading, data, error } = useQuery(GET_AUTHORS_INFO);
 
-  if (loading) return <h3>Loading...</h3>;
+  if (loading) return <Loader />;
 
   if (error) return <h3>Error...</h3>;
 
@@ -20,8 +22,8 @@ function Authors() {
       {authors.map((author, index) => (
         <React.Fragment key={author.id}>
           <Grid size={12} sx={{ padding: 2 }}>
-            <a
-              href={`/authors/${author.slug}`}
+            <Link
+              to={`/authors/${author.slug}`}
               style={{
                 textDecoration: "none",
                 color: "#000",
@@ -33,7 +35,7 @@ function Authors() {
               <Typography component="p" variant="body1" color="text.secondary">
                 {author.name}
               </Typography>
-            </a>
+            </Link>
           </Grid>
           {index !== authors.length - 1 && (
             <Grid size={12}>

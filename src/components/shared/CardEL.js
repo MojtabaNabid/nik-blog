@@ -23,14 +23,16 @@ function CardEl({ title, slug, coverPhoto, author }) {
         flexDirection: "column",
       }}
     >
-      <CardHeader
-        avatar={<Avatar src={author.avatar.url} />}
-        title={
-          <Typography component="p" variant="p" color="text.secondary">
-            {author.name}
-          </Typography>
-        }
-      />
+      {author && (
+        <CardHeader
+          avatar={<Avatar src={author.avatar.url} />}
+          title={
+            <Typography component="p" variant="p" color="text.secondary">
+              {author.name}
+            </Typography>
+          }
+        />
+      )}
       <CardMedia
         component="img"
         height="194"
@@ -49,15 +51,18 @@ function CardEl({ title, slug, coverPhoto, author }) {
       </CardContent>
       <Divider variant="middle" sx={{ margin: "10px" }} />
       <CardActions>
-        {/* <Link to={`/blog/${slug}` style={{textDecoration: "none", width="100%"}}}> */}
-        <Button
-          variant="outlined"
-          size="small"
-          sx={{ width: "100%", borderRadius: 3 }}
+        <Link
+          to={`/blogs/${slug}`}
+          style={{ textDecoration: "none", width: "100%" }}
         >
-          Read More
-        </Button>
-        {/* </Link> */}
+          <Button
+            variant="outlined"
+            size="small"
+            sx={{ width: "100%", borderRadius: 3 }}
+          >
+            Read More
+          </Button>
+        </Link>
       </CardActions>
     </Card>
   );

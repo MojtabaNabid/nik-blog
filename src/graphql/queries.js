@@ -23,15 +23,62 @@ const GET_BLOGS_INFO = gql`
 
 const GET_AUTHORS_INFO = gql`
   query {
-  authors {
-    avatar {
-      url
+    authors {
+      avatar {
+        url
+      }
+      id
+      name
+      slug
     }
-    id
-    name
-    slug
   }
-}
 `;
 
-export { GET_BLOGS_INFO, GET_AUTHORS_INFO };
+const GET_AUTHOR_INFO = gql`
+  query getAuthorInfo($slug: String!) {
+    author(where: { slug: $slug }) {
+      name
+      field
+      description {
+        html
+      }
+      avatar {
+        url
+      }
+
+      post {
+        coverPhoto {
+          url
+        }
+        id
+        slug
+        title
+      }
+    }
+  }
+`;
+
+const GET_POST_INFO = gql`
+  query getPost($slug: String!){
+    post(where: { slug: $slug }) {
+      author {
+        ... on Author {
+          name
+          avatar {
+            url
+          }
+          field
+        }
+      }
+      content {
+        html
+      }
+      coverPhoto {
+        url
+      }
+      title
+    }
+  }
+`;
+
+export { GET_BLOGS_INFO, GET_AUTHORS_INFO, GET_AUTHOR_INFO, GET_POST_INFO };
